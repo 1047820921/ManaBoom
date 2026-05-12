@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>思路 · Slide 2</title>
+    <link rel="stylesheet" href="shared.css" />
+    <style>
+      .principle-list {
+        position: absolute;
+        left: 80px;
+        right: 80px;
+        top: 860px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      .principle {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        padding: 28px 36px;
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.10);
+      }
+
+      .pri-dot {
+        flex: 0 0 18px;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #ffd34d;
+      }
+      .principle.b .pri-dot { background: #2ed3a3; }
+      .principle.c .pri-dot { background: #ff8a3d; }
+
+      .pri-text {
+        font-size: 38px;
+        line-height: 1.4;
+        color: #ffffff;
+        letter-spacing: 1px;
+      }
+      .pri-text b {
+        font-weight: 700;
+        color: #ffd34d;
+      }
+      .principle.b .pri-text b { color: #2ed3a3; }
+      .principle.c .pri-text b { color: #ff8a3d; }
+
+      .flow {
+        position: absolute;
+        left: 80px;
+        right: 80px;
+        bottom: 180px;
+        padding: 34px 30px;
+        border-radius: 24px;
+        background: linear-gradient(135deg, rgba(91, 140, 255, 0.25), rgba(168, 123, 255, 0.25));
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .flow .step {
+        font-size: 36px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: #ffffff;
+        flex: 1;
+        text-align: center;
+      }
+      .flow .arrow {
+        font-size: 36px;
+        color: rgba(255, 255, 255, 0.7);
+      }
+    </style>
+  </head>
+  <body class="bg-deep">
+    <div class="canvas">
+      <span class="eyebrow">沟通方式 · 02</span>
+
+      <h1 class="title">
+        把你的场景发我<br />
+        <span class="accent">先判断值不值得做</span>
+      </h1>
+
+      <p class="subtitle">
+        先聊流程，再决定开发，<br />
+        不一上来就铺一套复杂系统。
+      </p>
+
+      <div class="principle-list">
+        <div class="principle a">
+          <div class="pri-dot"></div>
+          <div class="pri-text"><b>可先沟通需求</b>，没有思路也能聊出方向</div>
+        </div>
+        <div class="principle b">
+          <div class="pri-dot"></div>
+          <div class="pri-text"><b>不夸收益</b>，不承诺"做了就赚钱"</div>
+        </div>
+        <div class="principle c">
+          <div class="pri-dot"></div>
+          <div class="pri-text"><b>不堆联系方式</b>，看完再决定要不要继续</div>
+        </div>
+      </div>
+
+      <div class="flow">
+        <div class="step">需求梳理</div>
+        <div class="arrow">›</div>
+        <div class="step">原型确认</div>
+        <div class="arrow">›</div>
+        <div class="step">开发上线</div>
+      </div>
+
+      <div class="footnote">先把事说明白，再讨论怎么做</div>
+    </div>
+  </body>
+</html>
