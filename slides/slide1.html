@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>痛点 · Slide 1</title>
+    <link rel="stylesheet" href="shared.css" />
+    <style>
+      .pain-grid {
+        position: absolute;
+        left: 80px;
+        right: 80px;
+        top: 760px;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .pain-card {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        padding: 34px 40px;
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.10);
+        backdrop-filter: blur(6px);
+      }
+
+      .pain-num {
+        flex: 0 0 88px;
+        height: 88px;
+        border-radius: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 46px;
+        font-weight: 800;
+        color: #ffffff;
+        background: linear-gradient(135deg, #5b8cff, #a87bff);
+      }
+
+      .pain-card.c2 .pain-num { background: linear-gradient(135deg, #ff8a3d, #ff3d6e); }
+      .pain-card.c3 .pain-num { background: linear-gradient(135deg, #2ed3a3, #5b8cff); }
+
+      .pain-body { display: flex; flex-direction: column; gap: 6px; }
+      .pain-title {
+        font-size: 46px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: #ffffff;
+      }
+      .pain-desc {
+        font-size: 28px;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.65);
+        letter-spacing: 1px;
+      }
+
+      .deco {
+        position: absolute;
+        right: -120px;
+        top: 460px;
+        width: 380px;
+        height: 380px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, rgba(255, 211, 77, 0.35), transparent 65%);
+        filter: blur(20px);
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body class="bg-night">
+    <div class="canvas">
+      <div class="deco"></div>
+
+      <span class="eyebrow">老板痛点 · 01</span>
+
+      <h1 class="title">
+        做小程序、网站、APP<br />
+        <span class="accent">最怕这三件事</span>
+      </h1>
+
+      <p class="subtitle">
+        不是不想做，而是怕流程一乱：<br />
+        需求越聊越多，上线时间一直往后拖。
+      </p>
+
+      <div class="pain-grid">
+        <div class="pain-card c1">
+          <div class="pain-num">01</div>
+          <div class="pain-body">
+            <div class="pain-title">需求反复</div>
+            <div class="pain-desc">想到一点改一点，没有一份能对齐的清单</div>
+          </div>
+        </div>
+        <div class="pain-card c2">
+          <div class="pain-num">02</div>
+          <div class="pain-body">
+            <div class="pain-title">交付拖延</div>
+            <div class="pain-desc">迟迟看不到能用的版本，节奏完全失控</div>
+          </div>
+        </div>
+        <div class="pain-card c3">
+          <div class="pain-num">03</div>
+          <div class="pain-body">
+            <div class="pain-title">沟通掉链子</div>
+            <div class="pain-desc">说过的细节没人记，回头还得重新讲一遍</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footnote">流程清楚，沟通顺，才能按时上线</div>
+    </div>
+  </body>
+</html>

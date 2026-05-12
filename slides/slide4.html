@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>流程 · Slide 4</title>
+    <link rel="stylesheet" href="shared.css" />
+    <style>
+      .mod-row {
+        position: absolute;
+        left: 80px;
+        right: 80px;
+        top: 800px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+      }
+      .mod {
+        padding: 22px 26px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .mod .ic {
+        width: 56px; height: 56px;
+        border-radius: 14px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 28px; font-weight: 800; color: #fff;
+      }
+      .mod.a .ic { background: linear-gradient(135deg, #5b8cff, #3a5bff); }
+      .mod.b .ic { background: linear-gradient(135deg, #2ed3a3, #16b48a); }
+      .mod.c .ic { background: linear-gradient(135deg, #ffb45a, #ff8a3d); }
+      .mod.d .ic { background: linear-gradient(135deg, #a87bff, #7657ff); }
+      .mod .mt { font-size: 32px; font-weight: 700; color: #fff; letter-spacing: 1px; }
+      .mod .md { font-size: 22px; color: rgba(255,255,255,0.65); margin-top: 4px; }
+      .mod .mb { display: flex; flex-direction: column; }
+
+      /* 双 mockup 区 */
+      .mockups {
+        position: absolute;
+        left: 80px;
+        right: 80px;
+        top: 1100px;
+        bottom: 200px;
+        display: grid;
+        grid-template-columns: 380px 60px 1fr;
+        gap: 20px;
+        align-items: center;
+      }
+      .arrow-mid {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 56px;
+        font-weight: 300;
+        color: rgba(255, 255, 255, 0.55);
+      }
+
+      /* 手机 */
+      .phone {
+        width: 380px;
+        height: 700px;
+        background: #11173a;
+        border-radius: 56px;
+        padding: 22px;
+        border: 6px solid #2a3268;
+        position: relative;
+        box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+      }
+      .phone::before {
+        content: "";
+        position: absolute;
+        top: 22px; left: 50%;
+        transform: translateX(-50%);
+        width: 110px; height: 22px;
+        border-radius: 12px;
+        background: #0a0f2a;
+      }
+      .phone-screen {
+        width: 100%; height: 100%;
+        border-radius: 36px;
+        background: #f5f7fb;
+        padding: 60px 24px 24px;
+        color: #1a2240;
+        display: flex; flex-direction: column; gap: 14px;
+      }
+      .ph-title {
+        background: linear-gradient(135deg, #5b8cff, #3a5bff);
+        color: #fff;
+        padding: 16px 18px;
+        border-radius: 16px;
+      }
+      .ph-title b { font-size: 24px; display: block; }
+      .ph-title span { font-size: 14px; opacity: 0.85; }
+
+      .ph-tags { display: flex; gap: 8px; }
+      .ph-tag {
+        font-size: 14px; padding: 6px 12px; border-radius: 999px;
+        background: #fde2e2; color: #d44b6a; font-weight: 600;
+      }
+      .ph-tag.alt { background: #e0f0ff; color: #2c63d9; }
+
+      .ph-item {
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 10px 12px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        box-shadow: 0 4px 12px rgba(20,30,80,0.05);
+      }
+      .ph-thumb {
+        width: 44px; height: 44px; border-radius: 10px;
+        background: #ffd9b3;
+        flex: 0 0 44px;
+      }
+      .ph-item.b .ph-thumb { background: #f0e6c4; }
+      .ph-item.c .ph-thumb { background: #c8e7c0; }
+      .ph-meta { display: flex; flex-direction: column; }
+      .ph-meta b { font-size: 18px; color: #1a2240; }
+      .ph-meta span { font-size: 12px; color: #6a7392; }
+
+      .ph-cta {
+        margin-top: auto;
+        background: #131a3f;
+        color: #fff;
+        text-align: center;
+        padding: 14px;
+        border-radius: 14px;
+        font-weight: 700;
+        font-size: 18px;
+      }
+
+      /* 后台 */
+      .dash {
+        background: #ffffff;
+        border-radius: 28px;
+        padding: 28px;
+        color: #1a2240;
+        box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        height: 560px;
+      }
+      .dash-head {
+        display: flex; justify-content: space-between; align-items: baseline;
+      }
+      .dash-head b { font-size: 28px; font-weight: 800; }
+      .dash-head span { font-size: 18px; color: #6a7392; }
+
+      .dash-kpis {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+      }
+      .d-kpi {
+        background: #f3f5fb; border-radius: 16px; padding: 14px 18px;
+      }
+      .d-kpi .l { font-size: 18px; color: #6a7392; }
+      .d-kpi .n { font-size: 36px; font-weight: 800; color: #1a2240; margin-top: 4px; }
+      .d-kpi.alt { background: #eaf0ff; }
+
+      .dash-bars {
+        background: #f3f5fb; border-radius: 16px; padding: 14px 16px;
+        flex: 1;
+      }
+      .dash-bars .lbl { font-size: 16px; color: #6a7392; margin-bottom: 8px; }
+      .dash-bars svg { width: 100%; height: 130px; display: block; }
+
+      .dash-tags { display: flex; gap: 10px; flex-wrap: wrap; }
+      .d-tag {
+        font-size: 16px; font-weight: 600; padding: 8px 14px; border-radius: 999px;
+        color: #ffffff;
+      }
+      .d-tag.g { background: linear-gradient(135deg, #2ed3a3, #16b48a); }
+      .d-tag.b { background: linear-gradient(135deg, #5b8cff, #3a5bff); }
+      .d-tag.o { background: linear-gradient(135deg, #ffb45a, #ff8a3d); }
+
+    </style>
+  </head>
+  <body class="bg-purple">
+    <div class="canvas">
+      <span class="eyebrow">交付流程 · 04</span>
+
+      <h1 class="title">
+        从需求梳理到上线<br />
+        <span class="accent">流程尽量走直线</span>
+      </h1>
+
+      <p class="subtitle">
+        常见模块：客户点单、后台管理、数据统计、活动配置。
+      </p>
+
+      <div class="mod-row">
+        <div class="mod a">
+          <div class="ic">点</div>
+          <div class="mb"><div class="mt">客户点单</div><div class="md">扫码 / 选品 / 下单</div></div>
+        </div>
+        <div class="mod b">
+          <div class="ic">管</div>
+          <div class="mb"><div class="mt">后台管理</div><div class="md">订单 / 商品 / 门店</div></div>
+        </div>
+        <div class="mod c">
+          <div class="ic">据</div>
+          <div class="mb"><div class="mt">数据统计</div><div class="md">销售 / 复购 / 走势</div></div>
+        </div>
+        <div class="mod d">
+          <div class="ic">动</div>
+          <div class="mb"><div class="mt">活动配置</div><div class="md">优惠券 / 限时活动</div></div>
+        </div>
+      </div>
+
+      <div class="mockups">
+        <!-- 手机 -->
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="ph-title">
+              <b>茶饮预约点单</b>
+              <span>下单 / 到店 / 取单更清晰</span>
+            </div>
+            <div class="ph-tags">
+              <div class="ph-tag">热销</div>
+              <div class="ph-tag alt">到店自取</div>
+            </div>
+            <div class="ph-item a">
+              <div class="ph-thumb"></div>
+              <div class="ph-meta"><b>杨枝甘露</b><span>支持规格 / 备注</span></div>
+            </div>
+            <div class="ph-item b">
+              <div class="ph-thumb"></div>
+              <div class="ph-meta"><b>柠檬轻乳茶</b><span>支持规格 / 备注</span></div>
+            </div>
+            <div class="ph-item c">
+              <div class="ph-thumb"></div>
+              <div class="ph-meta"><b>招牌鲜果茶</b><span>支持规格 / 备注</span></div>
+            </div>
+            <div class="ph-cta">立即下单</div>
+          </div>
+        </div>
+
+        <div class="arrow-mid">›</div>
+
+        <!-- 后台 -->
+        <div class="dash">
+          <div class="dash-head">
+            <b>后台概览</b>
+            <span>今日订单 128</span>
+          </div>
+
+          <div class="dash-kpis">
+            <div class="d-kpi">
+              <div class="l">待处理</div>
+              <div class="n">12</div>
+            </div>
+            <div class="d-kpi alt">
+              <div class="l">已完成</div>
+              <div class="n">96</div>
+            </div>
+          </div>
+
+          <div class="dash-bars">
+            <div class="lbl">近 7 天订单</div>
+            <svg viewBox="0 0 320 130" preserveAspectRatio="none">
+              <g fill="#5b8cff">
+                <rect x="10"  y="60" width="28" height="60" rx="6" />
+                <rect x="54"  y="40" width="28" height="80" rx="6" />
+                <rect x="98"  y="70" width="28" height="50" rx="6" />
+                <rect x="142" y="30" width="28" height="90" rx="6" />
+                <rect x="186" y="50" width="28" height="70" rx="6" />
+                <rect x="230" y="20" width="28" height="100" rx="6" />
+                <rect x="274" y="35" width="28" height="85" rx="6" />
+              </g>
+              <path d="M24,70 L68,50 L112,80 L156,40 L200,60 L244,30 L288,45"
+                    fill="none" stroke="#ff6a6a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <div class="dash-tags">
+            <div class="d-tag b">订单流转</div>
+            <div class="d-tag g">数据统计</div>
+            <div class="d-tag o">活动管理</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footnote">画面直观，箭头标注配大字说明，看一眼就明白</div>
+    </div>
+  </body>
+</html>

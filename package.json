@@ -1,0 +1,12 @@
+{
+  "name": "douyin-slides",
+  "version": "1.0.0",
+  "private": true,
+  "description": "抖音不限流的4张图文幻灯片：痛点 / 思路 / 案例 / 流程",
+  "scripts": {
+    "render": "node render.js"
+  },
+  "dependencies": {
+    "puppeteer": "^23.0.0"
+  }
+}

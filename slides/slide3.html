@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>案例 · Slide 3</title>
+    <link rel="stylesheet" href="shared.css" />
+    <style>
+      .demo {
+        position: absolute;
+        left: 80px;
+        right: 80px;
+        top: 760px;
+        bottom: 240px;
+        background: rgba(255, 255, 255, 0.96);
+        border-radius: 36px;
+        padding: 40px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+        color: #1a2240;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+      }
+
+      .panel { display: flex; flex-direction: column; gap: 18px; }
+      .panel h3 {
+        font-size: 36px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        color: #1a2240;
+      }
+
+      /* 用户端列表项 */
+      .row {
+        position: relative;
+        padding: 22px 24px 22px 32px;
+        border-radius: 18px;
+        background: #f3f5fb;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .row::before {
+        content: "";
+        position: absolute;
+        left: 14px;
+        top: 22px;
+        bottom: 22px;
+        width: 6px;
+        border-radius: 3px;
+        background: #5b8cff;
+      }
+      .row .rt { font-size: 28px; font-weight: 700; color: #1a2240; }
+      .row .rd { font-size: 20px; color: #6a7392; letter-spacing: 0.5px; }
+
+      .row.featured {
+        background: linear-gradient(135deg, #2ed3a3, #16b48a);
+        color: #ffffff;
+      }
+      .row.featured::before { background: rgba(255, 255, 255, 0.85); }
+      .row.featured .rt { color: #ffffff; font-size: 30px; }
+      .row.featured .rd { color: rgba(255, 255, 255, 0.85); }
+
+      .row.warn::before { background: #ff8a3d; }
+
+      /* 后台 KPI 网格 */
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .kpi {
+        background: #f3f5fb;
+        border-radius: 18px;
+        padding: 18px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .kpi .label { font-size: 20px; color: #6a7392; letter-spacing: 0.5px; }
+      .kpi .num   { font-size: 40px; font-weight: 800; color: #1a2240; }
+      .kpi.alt    { background: #eaf0ff; }
+
+      /* 简易折线图 */
+      .chart {
+        margin-top: 6px;
+        background: #f3f5fb;
+        border-radius: 18px;
+        padding: 16px 18px 12px;
+      }
+      .chart .ct {
+        font-size: 20px;
+        color: #6a7392;
+        margin-bottom: 6px;
+        letter-spacing: 0.5px;
+      }
+      .chart svg { width: 100%; height: 110px; display: block; }
+
+      .demo-note {
+        position: absolute;
+        left: 80px;
+        right: 80px;
+        bottom: 160px;
+        text-align: center;
+        font-size: 26px;
+        color: rgba(255, 255, 255, 0.62);
+        letter-spacing: 1px;
+      }
+    </style>
+  </head>
+  <body class="bg-mint">
+    <div class="canvas">
+      <span class="eyebrow">演示案例 · 03</span>
+
+      <h1 class="title">
+        茶饮店<br />
+        <span class="accent">预约点单系统</span>
+      </h1>
+
+      <p class="subtitle">
+        用虚构案例，看看实际能交付出来的页面结构。
+      </p>
+
+      <div class="demo">
+        <!-- 用户端 -->
+        <div class="panel">
+          <h3>用户端</h3>
+
+          <div class="row featured">
+            <div class="rt">扫码 / 预约 / 到店取单</div>
+            <div class="rd">减少高峰期重复确认</div>
+          </div>
+
+          <div class="row">
+            <div class="rt">门店信息</div>
+            <div class="rd">营业时间、地址、联系电话</div>
+          </div>
+
+          <div class="row">
+            <div class="rt">商品列表</div>
+            <div class="rd">分类展示、规格选择、备注</div>
+          </div>
+
+          <div class="row warn">
+            <div class="rt">订单页</div>
+            <div class="rd">制作中 / 待取单 / 已完成</div>
+          </div>
+        </div>
+
+        <!-- 管理后台 -->
+        <div class="panel">
+          <h3>管理后台</h3>
+
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="label">今日订单</div>
+              <div class="num">128</div>
+            </div>
+            <div class="kpi alt">
+              <div class="label">待处理</div>
+              <div class="num">12</div>
+            </div>
+            <div class="kpi alt">
+              <div class="label">复购提醒</div>
+              <div class="num">36</div>
+            </div>
+            <div class="kpi">
+              <div class="label">活动配置</div>
+              <div class="num">4</div>
+            </div>
+          </div>
+
+          <div class="chart">
+            <div class="ct">近 7 天订单走势</div>
+            <svg viewBox="0 0 320 110" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="lg" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%"   stop-color="#5b8cff" stop-opacity="0.35" />
+                  <stop offset="100%" stop-color="#5b8cff" stop-opacity="0.00" />
+                </linearGradient>
+              </defs>
+              <path d="M0,80 L50,62 L100,70 L150,42 L200,50 L250,28 L320,18 L320,110 L0,110 Z" fill="url(#lg)" />
+              <path d="M0,80 L50,62 L100,70 L150,42 L200,50 L250,28 L320,18"
+                    fill="none" stroke="#5b8cff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <g fill="#5b8cff">
+                <circle cx="0"   cy="80" r="3.5" />
+                <circle cx="50"  cy="62" r="3.5" />
+                <circle cx="100" cy="70" r="3.5" />
+                <circle cx="150" cy="42" r="3.5" />
+                <circle cx="200" cy="50" r="3.5" />
+                <circle cx="250" cy="28" r="3.5" />
+                <circle cx="320" cy="18" r="3.5" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-note">活动配置、订单状态、数据汇总 一屏可查</div>
+      <div class="footnote">虚构案例，仅用于展示页面结构</div>
+    </div>
+  </body>
+</html>
